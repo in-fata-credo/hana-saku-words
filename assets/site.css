@@ -1,0 +1,420 @@
+/* 花咲く言葉 — サイト共通の見た目（2026-12 作り直し。旧ページの和紙と明朝の雰囲気を引き継ぐ） */
+:root {
+  --paper: #fbfaf6;
+  --paper-2: #f4f1ea;
+  --ink: #2b2a28;
+  --muted: #6d6a64;
+  --line: #e3ded3;
+  --sakura: #c9788b;
+  --sakura-soft: #f8e8eb;
+  --leaf: #5f8250;
+  --leaf-soft: #e6efdf;
+  --water: #4f86a8;
+  --water-soft: #e1eef5;
+  --soil: #a58c6f;
+  --soil-soft: #f1ebe2;
+  --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Shippori Mincho", "Noto Serif JP", serif;
+  --gothic: "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mincho);
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--water); text-underline-offset: 3px; }
+a:hover { color: var(--sakura); }
+strong { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 62%, var(--sakura-soft) 62%); }
+
+kbd {
+  display: inline-block;
+  min-width: 1.75em;
+  padding: 0 0.4em;
+  margin: 0 0.12em;
+  font-family: var(--gothic);
+  font-size: 0.82em;
+  line-height: 1.75;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d6d0c4;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+/* ── 上の帯 ── */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 28px;
+  background: rgba(251, 250, 246, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { white-space: nowrap; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.12em; color: var(--ink); text-decoration: none; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--gothic); font-size: 0.86rem; }
+.topbar nav a { color: var(--muted); text-decoration: none; }
+.topbar nav a:hover { color: var(--sakura); }
+
+/* ── はじめの画面 ── */
+.hero {
+  position: relative; overflow: hidden;
+  text-align: center;
+  padding: 112px 24px 104px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(248, 232, 235, 0.9), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(230, 239, 223, 0.8), transparent 50%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hero-en { margin: 0; font-family: var(--gothic); font-size: 0.82rem; letter-spacing: 0.25em; color: var(--muted); }
+.hero h1 { margin: 14px 0 26px; font-size: clamp(2.8rem, 7vw, 4.6rem); font-weight: 600; letter-spacing: 0.28em; text-indent: 0.28em; }
+.hero-lead { margin: 0 auto 18px; max-width: 40em; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 2.1; }
+.hero-sub { margin: 0 auto 36px; max-width: 40em; color: var(--muted); }
+.hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.btn {
+  display: inline-block; padding: 11px 30px;
+  font-family: var(--gothic); font-size: 0.95rem; letter-spacing: 0.08em;
+  color: var(--ink); text-decoration: none;
+  background: #fff; border: 1px solid #cfc8bb; border-radius: 999px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07); }
+.btn-main { color: #fff; background: var(--sakura); border-color: var(--sakura); }
+.btn-main:hover { color: #fff; }
+
+/* はじめの画面: 広い画面は 左に名前と言葉、右にデモ。狭い画面は 名前 → 言葉 → デモ → ボタン */
+.hero-inner { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; align-items: center; text-align: left; }
+.hero-inner h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); letter-spacing: 0.2em; text-indent: 0; }
+.hero-inner .hero-lead, .hero-inner .hero-sub { max-width: none; margin-left: 0; margin-right: 0; }
+.hero-inner .hero-lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); }
+.hero-inner .hero-buttons { justify-content: flex-start; }
+@media (max-width: 1080px) {
+  .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  .hero-text { display: contents; }
+  .hero-inner .hero-en { order: 1; }
+  .hero-inner h1 { order: 2; font-size: clamp(2.8rem, 7vw, 4.6rem); letter-spacing: 0.28em; text-indent: 0.28em; }
+  .hero-inner .hero-lead { order: 3; margin-bottom: 26px; font-size: clamp(1.05rem, 2.2vw, 1.3rem); }
+  .hero-inner .demo { order: 4; width: 100%; max-width: 620px; margin-bottom: 34px; }
+  .hero-inner .hero-sub { order: 5; }
+  .hero-inner .hero-buttons { order: 6; justify-content: center; }
+}
+
+/* デモ。入力中・変換中の字の見た目は IME（メモ帳など色を描くアプリ）と同じ:
+   入力中 = 薄い灰色の地＋太い点線、打っている最中の字 = 黒地に白、変換中 = 下線（注目している文節は太く）、区切りは空けて見せる */
+.demo { padding: 14px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 32px rgba(90, 70, 40, 0.08); }
+.dm-screen { position: relative; background: #fff; border: 1px solid #e6e1d7; border-radius: 10px; }
+.dm-bar { display: flex; align-items: center; gap: 6px; padding: 5px 10px; font-family: var(--gothic); font-size: 0.72rem; color: var(--muted); border-bottom: 1px solid #efebe3; }
+.dm-bar i { width: 8px; height: 8px; border-radius: 50%; background: #e8e3d9; }
+.dm-bar span { margin-left: 6px; letter-spacing: 0.1em; }
+.dm-bar b { margin-left: auto; padding: 0 6px; font-weight: 600; color: var(--ink); border: 1px solid #ddd6ca; border-radius: 4px; line-height: 1.5; }
+.dm-text { height: 9.6em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 14px 10px; font-family: var(--gothic); font-size: 1.04rem; line-height: 1.85; letter-spacing: 0.02em; }
+.dm-line { min-height: 1.85em; flex-shrink: 0; } /* 折り返した行を潰さない（入りきらない古い行は上へ消える） */
+.dm-old { color: #8d887e; }
+.ime-in { background: #e8e8ed; border-bottom: 2px dotted var(--ink); }
+.ime-pend { color: #fff; background: var(--ink); }
+.ime-seg { margin: 0 1px; border-bottom: 1px solid var(--ink); }
+.ime-focus { margin: 0 1px; border-bottom: 3px solid var(--ink); }
+.dm-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: var(--ink); animation: blink 1s steps(1) infinite; }
+.dm-cand { position: absolute; z-index: 3; min-width: 7.5em; padding: 3px 0; font-family: var(--gothic); font-size: 0.9rem; line-height: 1.5; background: #fff; border: 1px solid #cfc8bb; border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+.dm-cand div { padding: 0 14px; white-space: nowrap; }
+.dm-cand .sel { background: var(--water-soft); font-weight: 600; }
+.dm-cand .pg { font-size: 0.7rem; line-height: 1.8; color: var(--muted); text-align: right; }
+.dm-cap { min-height: 1.6em; margin: 10px 4px; font-family: var(--gothic); }
+.dm-note { font-size: 0.9rem; line-height: 1.6; color: var(--ink); }
+.kb.kb-demo { --u: 36px; --kg: 5px; padding: 10px 12px; border-radius: 12px; }
+.kb-demo .kb-row { gap: var(--kg); margin-bottom: 5px; }
+.kb-demo .key.caps { width: calc(var(--u) * 1.2); }
+.kb-demo .key.space { width: calc(var(--u) * 5 + 20px); }
+.kb-demo .key.pressed { background: #ffe9a3; }
+/* Space で自動で漢字に変わった所を一瞬光らせる */
+.dm-fresh { animation: dm-fresh 0.9s ease-out; }
+@keyframes dm-fresh { from { background: #f7c6d2; } to { background: #e8e8ed; } }
+.dm-fresh-f { animation: dm-fresh-f 1.8s ease-in; } /* C でひらがなにした文節 */
+@keyframes dm-fresh-f { 0%, 45% { background: #f7c6d2; } 100% { background: rgba(247, 198, 210, 0); } }
+@media (prefers-reduced-motion: reduce) { .dm-fresh, .dm-fresh-f { animation: none; } }
+.dm-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-family: var(--gothic); font-size: 0.8rem; }
+.dm-ctrl button { padding: 3px 12px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #d8d1c4; border-radius: 999px; cursor: pointer; }
+.dm-ctrl button:hover { border-color: var(--sakura); }
+.dm-speed { display: inline-flex; }
+.dm-speed button { border-radius: 0; }
+.dm-speed button:first-child { border-radius: 999px 0 0 999px; }
+.dm-speed button:last-child { border-radius: 0 999px 999px 0; border-left: none; }
+.dm-speed button[aria-pressed="true"] { color: #fff; background: var(--sakura); border-color: var(--sakura); }
+.dm-dots { display: inline-flex; gap: 5px; margin-left: auto; }
+.dm-dots button { width: 24px; height: 24px; padding: 0; font-size: 0.72rem; line-height: 22px; color: var(--muted); border-radius: 50%; }
+.dm-dots button.on { color: #fff; background: var(--sakura); border-color: var(--sakura); }
+
+/* 舞う花びら（控えめに） */
+.petals i {
+  position: absolute; top: -20px; width: 12px; height: 9px;
+  background: #f0c6cf; border-radius: 12px 1px 12px 1px; opacity: 0.7;
+  animation: fall 14s linear infinite;
+}
+.petals i:nth-child(1) { left: 8%;  animation-delay: 0s;   }
+.petals i:nth-child(2) { left: 22%; animation-delay: 5s;  transform: scale(0.8); }
+.petals i:nth-child(3) { left: 37%; animation-delay: 9s;   }
+.petals i:nth-child(4) { left: 58%; animation-delay: 2.5s; transform: scale(0.7); }
+.petals i:nth-child(5) { left: 71%; animation-delay: 7s;   }
+.petals i:nth-child(6) { left: 84%; animation-delay: 11s; transform: scale(0.9); }
+.petals i:nth-child(7) { left: 93%; animation-delay: 4s;  transform: scale(0.6); }
+@keyframes fall {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.75; }
+  100% { transform: translate(-70px, 520px) rotate(320deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }
+
+/* ── 節 ── */
+main { display: block; }
+.block { max-width: 1000px; margin: 0 auto; padding: 88px 28px 24px; }
+.block h2 { margin: 0 0 40px; text-align: center; font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 600; letter-spacing: 0.1em; line-height: 1.6; }
+.h2-small { display: block; margin-bottom: 6px; font-family: var(--gothic); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.3em; color: var(--sakura); }
+.block h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: 0.05em; line-height: 1.7; margin: 0 0 10px; }
+.center { text-align: center; }
+.small { font-size: 0.88rem; color: var(--muted); }
+
+/* なぜ */
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.why-card { padding: 26px 26px 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.why-card h3 { color: var(--sakura); }
+.why-card p { margin: 0; font-size: 0.96rem; color: #44413c; }
+.why-answer { margin: 40px auto 0; max-width: 52em; text-align: center; font-size: 1.06rem; line-height: 2.15; }
+
+/* ── キーボードの図 ── */
+.kb { --u: 52px; margin: 0 auto; width: max-content; max-width: 100%; padding: 18px 20px 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; user-select: none; }
+.kb-small { --u: 40px; }
+.kb-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.kb-row:last-child { margin-bottom: 0; }
+.key {
+  position: relative; flex: none;
+  width: var(--u); height: var(--u);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--gothic); line-height: 1.1;
+  background: #faf9f6; border: 1px solid #e2ddd2; border-bottom-width: 3px; border-radius: 8px;
+  transition: transform 0.08s, background 0.2s, box-shadow 0.2s;
+}
+.key .cap { position: absolute; top: 3px; left: 6px; font-size: calc(var(--u) * 0.22); color: #9a958c; }
+.key .ja { margin-top: calc(var(--u) * 0.16); font-family: var(--mincho); font-size: calc(var(--u) * 0.38); font-weight: 600; }
+.key .sub { font-size: calc(var(--u) * 0.18); color: var(--muted); white-space: nowrap; }
+.key.seed  { background: var(--leaf-soft);  border-color: #c9d9be; } .key.seed .ja  { color: var(--leaf); }
+.key.water { background: var(--water-soft); border-color: #bcd5e4; } .key.water .ja { color: var(--water); }
+.key.bloom { background: var(--sakura-soft); border-color: #ebc9d0; } .key.bloom .ja { color: var(--sakura); }
+.key.tool  { background: var(--soil-soft);  border-color: #ddd0bf; } .key.tool .ja  { color: var(--soil); }
+.key.conv  { background: var(--water-soft); border-color: #bcd5e4; } .key.conv .ja  { color: var(--water); font-size: calc(var(--u) * 0.24); }
+.key.dim .ja { color: #c9c4ba; }
+.key.symk  { background: #fff; border-color: #d9d3c8; } .key.symk .ja { color: var(--ink); }
+.key.space { width: calc(var(--u) * 5 + 24px); }
+.key.space .ja { font-size: calc(var(--u) * 0.26); }
+.key.pressed { transform: translateY(2px); background: #fff3c9; border-color: #e7cf7d; box-shadow: 0 0 0 3px rgba(231, 207, 125, 0.35); }
+.kb-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 18px; font-family: var(--gothic); font-size: 0.84rem; }
+.lg::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 3px; }
+.lg-seed::before  { background: var(--leaf-soft);  border: 1px solid #c9d9be; }
+.lg-water::before { background: var(--water-soft); border: 1px solid #bcd5e4; }
+.lg-bloom::before { background: var(--sakura-soft); border: 1px solid #ebc9d0; }
+.lg-tool::before  { background: var(--soil-soft);  border: 1px solid #ddd0bf; }
+.kb-note { margin: 12px 0 0; text-align: center; font-size: 0.86rem; color: var(--muted); }
+
+/* 咲かせ方 */
+.steps { list-style: none; margin: 48px auto 0; padding: 0; max-width: 820px; }
+.steps li { position: relative; padding: 0 0 30px 0; margin: 0 0 30px; border-bottom: 1px dashed var(--line); }
+.steps li:last-child { border-bottom: none; }
+.step-no { display: inline-block; width: 2em; height: 2em; margin-right: 12px; line-height: 2em; text-align: center; color: #fff; background: var(--leaf); border-radius: 50%; font-size: 0.85em; }
+.steps p { margin: 0 0 8px; }
+.ex { font-size: 0.98rem; }
+.ex b { margin: 0 18px 0 6px; font-weight: 600; color: var(--sakura); }
+/* 打ち方の例のキー: 上に押すキー、下に押したあと画面に出る字（カ → き → きゃ と音が変わっていくのが見える） */
+.kc { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2em; padding: 3px 0.3em 2px; margin: 0 0.1em; line-height: 1.2; font-size: 1em; vertical-align: middle; }
+.kc-k { font-family: var(--gothic); font-size: 0.68em; color: #8f8a80; }
+.kc-s { font-family: var(--mincho); font-size: 1.02em; font-weight: 600; white-space: nowrap; }
+.kc.row   { background: var(--leaf-soft);   border-color: #c9d9be; } .kc.row .kc-s   { color: var(--leaf); }
+.kc.dan   { background: var(--water-soft);  border-color: #bcd5e4; } .kc.dan .kc-s   { color: var(--water); }
+.kc.bloom { background: var(--sakura-soft); border-color: #ebc9d0; } .kc.bloom .kc-s { color: var(--sakura); }
+.ex .eg b { vertical-align: middle; }
+.ex .eg > .kc:last-child { margin-right: 14px; }
+.kc.tool  { background: var(--soil-soft);   border-color: #ddd0bf; } .kc.tool .kc-s  { color: var(--soil); }
+.kc.sym   { background: #fff; } .kc.sym .kc-s { color: var(--ink); }
+/* V のあと I など: 2 つ目のキーを押したあとの表だと分かるように、押したキーの色で目立たせる */
+.more-card h3 .kc { font-size: 0.78em; vertical-align: middle; margin-right: 0.15em; }
+.kc.hit { background: #fff3c9; border-color: #e7cf7d; box-shadow: 0 0 0 3px rgba(231, 207, 125, 0.35); }
+.kc-s.word { font-family: var(--gothic); font-size: 0.6em; line-height: 2.04; color: var(--water); }
+.more-card h3 kbd.hit { background: #fff3c9; border-color: #e7cf7d; box-shadow: 0 0 0 3px rgba(231, 207, 125, 0.35); font-weight: 700; }  /* 答えの字がない例（壱の行キーだけ）の間隔 */
+.how-more { margin: 10px auto 0; max-width: 40em; text-align: center; color: var(--muted); }
+
+/* 打ってみる */
+.block-try { max-width: 900px; }
+.try-help { text-align: center; font-size: 0.95rem; color: var(--muted); margin: 0 0 22px; }
+.try-box {
+  min-height: 140px; padding: 22px 26px;
+  background: #fff; border: 2px solid var(--line); border-radius: 16px;
+  cursor: text; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.try-box:focus { border-color: var(--sakura); box-shadow: 0 0 0 4px var(--sakura-soft); }
+.try-text { min-height: 1.8em; font-size: 1.7rem; line-height: 1.7; word-break: break-all; }
+.try-text .pend { color: #8b8780; border-bottom: 2px dotted #8b8780; }
+.try-text .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 2px; vertical-align: -0.18em; background: var(--sakura); animation: blink 1s steps(1) infinite; }
+.try-box:not(:focus) .caret { visibility: hidden; }
+@keyframes blink { 50% { opacity: 0; } }
+.try-placeholder { color: #bdb8ae; font-size: 1.1rem; }
+.try-keys { margin-top: 10px; min-height: 1.6em; font-family: var(--gothic); font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; }
+.try-demos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 22px; font-family: var(--gothic); font-size: 0.86rem; color: var(--muted); }
+.try-demos button {
+  padding: 6px 16px; font-family: var(--mincho); font-size: 0.95rem; color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.try-demos button:hover { background: var(--sakura-soft); border-color: #ebc9d0; }
+
+/* 変換 */
+.conv-grid { display: grid; grid-template-columns: 1fr auto; gap: 34px; align-items: center; }
+.conv-grid p { margin: 0 0 14px; }
+.conv-list { margin: 6px 0 0; padding-left: 1.1em; font-size: 0.97rem; }
+.conv-list li { margin-bottom: 6px; }
+.feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+.feature-row article { padding: 22px 24px 12px; background: var(--paper-2); border-radius: 14px; }
+.feature-row h3 { color: var(--leaf); }
+.feature-row p { margin: 0 0 10px; font-size: 0.95rem; color: #44413c; }
+
+/* 道のり */
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 auto 26px; max-width: 820px; }
+.roadmap div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 18px; border-left: 1px solid var(--line); }
+.roadmap div:first-child { border-left: none; }
+.rm-time { font-size: 1.8rem; font-weight: 600; color: var(--sakura); letter-spacing: 0.05em; }
+
+/* 入れる */
+.get-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; }
+.get-card { padding: 26px 28px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.get-main { border-color: #ebc9d0; box-shadow: 0 6px 24px rgba(201, 120, 139, 0.08); }
+.get-card p { margin: 0 0 12px; font-size: 0.97rem; }
+.soon { display: inline-block; padding: 2px 14px; font-family: var(--gothic); font-size: 0.82rem !important; color: var(--soil); background: var(--soil-soft); border-radius: 999px; }
+
+/* 名前 */
+.block-name { max-width: 760px; padding-bottom: 96px; }
+.name-text p { margin: 0 0 22px; }
+.name-text blockquote { margin: 0 0 22px; padding: 18px 24px; background: var(--sakura-soft); border-left: 3px solid var(--sakura); border-radius: 0 10px 10px 0; }
+
+/* 下 */
+.footer { padding: 36px 24px 44px; text-align: center; background: var(--paper-2); border-top: 1px solid var(--line); font-family: var(--gothic); font-size: 0.84rem; color: var(--muted); }
+.footer p { margin: 4px 0; }
+.footer-brand { font-family: var(--mincho); font-size: 0.95rem; color: var(--ink); }
+.footer-links a { margin: 0 10px; color: var(--muted); }
+
+/* 考え方 */
+.why-intro { margin: -12px auto 34px; max-width: 52em; text-align: center; color: #44413c; line-height: 2.1; }
+.idea-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.idea-card { position: relative; padding: 30px 26px 16px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--leaf); border-radius: 14px; }
+.idea-card:nth-child(2) { border-top-color: var(--sakura); }
+.idea-card:nth-child(3) { border-top-color: var(--water); }
+.idea-no { position: absolute; top: 14px; right: 20px; margin: 0; font-size: 1.6rem; color: #e4dfd4; }
+.idea-card p { margin: 0 0 10px; font-size: 0.96rem; color: #44413c; }
+.idea-group { margin: 36px 0 16px; font-family: var(--mincho); font-size: 1.4rem; font-weight: 600; letter-spacing: 0.25em; color: var(--ink); display: flex; align-items: center; gap: 16px; }
+.idea-group::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.idea-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.idea-grid-2 .idea-card:nth-child(1) { border-top-color: var(--water); }
+.idea-grid-2 .idea-card:nth-child(2) { border-top-color: var(--leaf); }
+@media (max-width: 820px) { .idea-grid, .idea-grid-2 { grid-template-columns: 1fr; } }
+
+/* 真ん中寄せの文で、最後の行に 1〜2 字だけ残らないように */
+.why-intro, .why-answer, .how-more, .try-help, .kb-note, .center, .hero-lead, .hero-sub { text-wrap: balance; }
+/* 中央寄せの文と見出しは、言葉の途中で折らない。折ってよい所は HTML の <wbr>（文節の切れ目）と句読点。
+   1 つの文節が行より長いときだけ、どこででも折る。 */
+.why-intro, .why-answer, .how-more, .try-help, .kb-note, .center, .hero-lead, .hero-sub,
+.block h2, .block h3, .name-text blockquote { word-break: keep-all; overflow-wrap: anywhere; }
+/* キーの例は「キー…かな」をひとまとまりにして、途中で行を分けない */
+.ex .eg { display: inline-block; white-space: nowrap; margin-bottom: 4px; }
+.nw { white-space: nowrap; }
+
+/* 分かち書きとリアルタイム変換 */
+.wk-demo { max-width: 720px; margin: 0 auto; padding: 4px 26px 6px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.wk-head, .wk-row { display: grid; grid-template-columns: 12em 1fr; gap: 18px; align-items: center; }
+.wk-head { padding: 12px 0 8px; font-family: var(--gothic); font-size: 0.78rem; letter-spacing: 0.15em; color: var(--muted); border-bottom: 1px solid var(--line); }
+.wk-row { padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.wk-row:last-child { border-bottom: none; }
+.wk-typed { font-size: 1rem; color: var(--muted); white-space: nowrap; }
+.wk-typed kbd { margin-left: 0.4em; }
+.wk-screen { font-family: var(--gothic); font-size: 1.2rem; line-height: 1.8; }
+.wk-screen .wk-new { color: var(--sakura); }
+.wk-done { letter-spacing: 0.04em; }
+.wk-tag { display: inline-block; margin-left: 0.2em; padding: 0 10px; font-family: var(--gothic); font-size: 0.72rem; line-height: 1.8; vertical-align: 0.25em; color: var(--water); background: var(--water-soft); border-radius: 999px; }
+.wk-done .wk-tag { margin-left: 1em; color: var(--leaf); background: var(--leaf-soft); }
+.wk-points { margin-top: 40px; }
+@media (max-width: 820px) {
+  .wk-demo { padding: 4px 16px 6px; }
+  .wk-head { display: none; }
+  .wk-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+  .wk-typed { font-size: 0.92rem; }
+  .wk-typed::before { content: "打つ"; margin-right: 0.8em; font-family: var(--gothic); font-size: 0.72rem; letter-spacing: 0.1em; }
+  .wk-screen { font-size: 1.08rem; }
+}
+
+/* 数字・記号・英字 */
+.more-card { padding: 22px 24px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.more-card h3 kbd { font-size: 0.78em; }
+.more-card p { margin: 10px 0 8px; font-size: 0.95rem; color: #44413c; }
+.more-card .small { font-size: 0.86rem; color: var(--muted); }
+.more-num { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; margin-bottom: 22px; border-top: 3px solid var(--soil); }
+.sym-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.sym-grid .more-card:first-child { border-top: 3px solid var(--soil); }
+.more-en { margin-top: 40px; }
+.mini { --m: 44px; width: max-content; max-width: 100%; margin: 6px 0 4px; padding: 10px 12px; background: #fdfcf9; border: 1px solid var(--line); border-radius: 12px; user-select: none; }
+.mini-row { display: flex; gap: 5px; margin-bottom: 5px; }
+.mini-row:last-child { margin-bottom: 0; }
+.mini-row.top { margin-left: calc(var(--m) * 0.75 + 4px); }
+.mkey {
+  position: relative; flex: none; width: var(--m); height: var(--m);
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #e2ddd2; border-bottom-width: 3px; border-radius: 7px;
+}
+.mkey .cap { position: absolute; top: 2px; left: 5px; font-family: var(--gothic); font-size: calc(var(--m) * 0.22); line-height: 1; color: #a39e94; }
+.mkey .sym { margin-top: calc(var(--m) * 0.14); font-size: calc(var(--m) * 0.42); font-weight: 600; line-height: 1; color: var(--ink); }
+.mkey.head { background: var(--soil-soft); border-color: #ddd0bf; }
+.mkey.head .sym { color: var(--soil); }
+.mkey.off { background: #faf9f6; border-color: #eeeae2; }
+.mkey.off .cap { color: #cfcac0; }
+.mkey.hit { background: #fff3c9; border-color: #e7cf7d; box-shadow: 0 0 0 3px rgba(231, 207, 125, 0.35); }  /* いま押したキー（V I の I など）。もう一度押すとこの字 */
+.mkey .sym.word { font-family: var(--gothic); font-size: calc(var(--m) * 0.24); font-weight: 600; color: var(--water); letter-spacing: 0; }
+
+/* 狭い画面 */
+@media (max-width: 820px) {
+  .why-grid, .feature-row, .get-grid { grid-template-columns: 1fr; }
+  .conv-grid { grid-template-columns: 1fr; }
+  .roadmap { grid-template-columns: 1fr; }
+  .roadmap div { border-left: none; border-top: 1px solid var(--line); padding: 14px; }
+  .roadmap div:first-child { border-top: none; }
+  .kb { --u: 25px; padding: 10px 8px; }
+  .kb-small { --u: 24px; }
+  .kb-row { gap: 3px; margin-bottom: 3px; }
+  .key .cap { display: none; }
+  .key .sub { display: none; }
+  .key .ja { margin-top: 0; }
+  .key.space { width: calc(var(--u) * 5 + 12px); }
+  .more-num { grid-template-columns: 1fr; gap: 6px; }
+  .sym-grid { grid-template-columns: 1fr; }
+  .more-card { padding: 18px 16px 10px; }
+  .mini { --m: 38px; padding: 8px 10px; }
+  .topbar { padding: 8px 14px; }
+  /* 上の帯は 1 行にして、横にずらして選ぶ（右端をぼかして続きがあると分かるように） */
+  .topbar { gap: 12px; }
+  .topbar nav { flex-wrap: nowrap; gap: 14px; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; padding: 4px 18px 4px 0;
+    scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .hero { padding: 64px 16px 64px; }
+  .demo { padding: 10px; border-radius: 14px; }
+  .dm-text { height: 10.4em; padding: 6px 10px 8px; font-size: 0.98rem; }
+  .dm-cap { min-height: 2.7em; margin: 8px 2px; }
+  .dm-note { font-size: 0.85rem; }
+  .kb.kb-demo { --u: min(36px, calc((100vw - 107px) / 12.2)); --kg: 3px; padding: 8px 6px; }
+  .kb-demo .kb-row { gap: var(--kg); margin-bottom: 3px; }
+  .kb-demo .key.space { width: calc(var(--u) * 5 + 12px); }
+  .kb-demo .key .ja { font-size: 11px; }
+  .kb-demo .key.conv .ja { font-size: 8px; letter-spacing: -0.04em; }
+  .kb-demo .key.space .ja { font-size: 9px; }
+  .dm-dots { margin-left: 0; }
+  .block { padding: 64px 18px 16px; }
+}
